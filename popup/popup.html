@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Time Travel Mode</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- MAIN VIEW -->
+    <section class="view" id="view-main">
+      <header class="top">
+        <img src="../icons/icon32.png" width="24" height="24" alt="">
+        <div class="where">
+          <span class="title">Time Travel</span>
+          <span class="host" id="site">this page</span>
+        </div>
+        <span class="state" id="state"><i></i><span id="stateText">Off</span></span>
+      </header>
+
+      <div class="hero">
+        <div class="year" id="year" aria-live="polite">1996</div>
+        <div class="era-name" id="eraName">Starfield homepage</div>
+        <p class="era-tag" id="eraTag">Comic Sans, marquees, under construction</p>
+      </div>
+
+      <div class="timeline" id="timeline" role="radiogroup" aria-label="Choose a year">
+        <div class="track" id="track">
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+          <div class="playhead" id="playhead" aria-hidden="true"></div>
+        </div>
+        <div class="ruler-ends" aria-hidden="true"><span>1980</span><span id="rulerEnd">Now</span></div>
+        <div class="stops" id="stops"></div>
+      </div>
+
+      <button class="primary" id="go">Travel to 1996</button>
+
+      <label class="row switch-row">
+        <span class="row-text">Always open <b id="siteName">this site</b> in <b id="rememberYear">1996</b></span>
+        <input type="checkbox" id="remember" class="switch">
+      </label>
+
+      <button class="row nav-row" id="openFx">
+        <span class="row-text">Effects</span>
+        <span class="row-meta" id="fxCount">9 of 11 on</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <footer class="tools">
+        <button class="tool" id="postcard">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 8h3.5M11.5 11h3.5M5.5 8h3v4h-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span id="postcardLabel">Save postcard</span>
+        </button>
+        <button class="tool" id="guestbook">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 3.5h9a2 2 0 0 1 2 2v11H6.5A1.5 1.5 0 0 1 5 15z M5 15a1.5 1.5 0 0 1 1.5-1.5H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>Guestbook</span>
+        </button>
+        <button class="tool" id="guide">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 8a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M10 13.6v.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span>Guide</span>
+        </button>
+      </footer>
+
+      <div class="blocked" id="blocked" hidden>
+        <b>Time Travel can’t run on this page</b>
+        <span>Chrome keeps extensions off its own pages and the Web Store. Open any regular website and try again.</span>
+      </div>
+    </section>
+
+    <!-- EFFECTS VIEW -->
+    <section class="view" id="view-fx" hidden>
+      <header class="top sub">
+        <button class="back" id="closeFx" aria-label="Back">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="title">Effects</span>
+        <button class="link" id="allfx">Turn all on</button>
+      </header>
+      <p class="fx-note">Changes show up on the page straight away.</p>
+      <div class="fx-list" id="fx"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="../shared/eras.js"></script>
+  <script src="sounds.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

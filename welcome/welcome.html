@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Travel guide</title>
+  <link rel="icon" href="../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/thumbs.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <img src="../icons/icon48.png" width="28" height="28" alt="">
+        <span class="name">Time Travel</span>
+      </div>
+
+      <h1>Rewind any website.</h1>
+      <p class="lede">Pick a year and the page you’re reading turns into a 1996 homepage, a 1999 desktop or one of seven other eras. One click brings it back to today.</p>
+
+      <figure class="demo" aria-label="Timeline from 1980 to today">
+        <div class="demo-year" id="demoYear">2026</div>
+        <div class="demo-name" id="demoName">Today</div>
+        <div class="track" id="track">
+          <div class="ticks" id="ticks"></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+        <div class="ends"><span>1980</span><span id="endYear">Now</span></div>
+      </figure>
+    </div>
+  </header>
+
+  <main class="manual">
+    <section>
+      <h2>Getting started</h2>
+      <ol class="steps">
+        <li><b>Pin the button.</b> Click the puzzle piece in Chrome’s toolbar and pin Time Travel so it’s always one click away.</li>
+        <li><b>Open any website.</b> News, shopping, your own blog. Chrome’s own pages and the Web Store can’t be changed.</li>
+        <li><b>Pick a year and press Travel.</b> Choose one of the eight years in the popup. Press Back to today when you’re done.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>The eight eras</h2>
+      <table class="eras">
+        <tbody>
+          <tr>
+            <td class="tv"><div class="thumb t1984"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">1984</span>Green terminal</th>
+            <td>Glowing green monospace text on black, a status line along the bottom and a blinking cursor after every heading.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t1989"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">1989</span>8-bit arcade</th>
+            <td>A pixel sunset with mountains, chunky outlined type, blue game-menu buttons and a score that goes up as you click and scroll.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t1996"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">1996</span>Starfield homepage</th>
+            <td>Comic Sans on a field of stars, every line centred, rainbow headlines, 88×31 badges, a webring and a construction sign.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t1999"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">1999</span>Beige box desktop</th>
+            <td>Teal desktop, grey bevelled buttons, navy title bars and a taskbar whose Start menu actually works.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t2005"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">2005</span>Web 2.0 beta</th>
+            <td>Glossy orange buttons, lime headlines with reflections, diagonal stripes and a pink BETA ribbon in the corner.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t2007"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">2007</span>Glitter profile</th>
+            <td>Black and hot pink, glittering headlines, glowing photo borders, a mood box and a little music player.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t2010"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">2010</span>Skeuo leather</th>
+            <td>Linen texture, a stitched leather banner, letterpress text, framed photos and a switch you flip to leave.</td>
+          </tr>
+          <tr>
+            <td class="tv"><div class="thumb t2084"><i></i><i></i><i></i><i></i></div></td>
+            <th scope="row"><span class="yr">2084</span>Hologram future</th>
+            <td>Bright and weightless: iridescent foil headlines, frosted pill buttons, soft pastel light and a quiet HUD. The only era from the future.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Effects</h2>
+      <p class="intro">Most of these are on from the start. Open <b>Effects</b> in the popup to turn any of them on or off.</p>
+      <dl class="fx">
+        <div><dt>Retro fonts</dt><dd>Each era’s own typefaces.</dd></div>
+        <div><dt>Marquee</dt><dd>A scrolling welcome banner. Hover to pause it.</dd></div>
+        <div><dt>Construction sign</dt><dd>Click it to make it go away.</dd></div>
+        <div><dt>Hit counter</dt><dd>Goes up every time you visit a site.</dd></div>
+        <div><dt>Sparkle cursor</dt><dd>A pixel pointer that leaves a trail.</dd></div>
+        <div><dt>Dial-up images</dt><dd>Pictures appear a strip at a time.</dd></div>
+        <div><dt>Era extras</dt><dd>Taskbars, status lines, badges and ribbons.</dd></div>
+        <div><dt>Guestbook</dt><dd>Leave a note on any site for next time.</dd></div>
+        <div><dt>Blink tags</dt><dd>Headings flash on and off. Off by default.</dd></div>
+        <div><dt>CRT screen</dt><dd>Scanlines and darker corners. Off by default.</dd></div>
+        <div><dt>Modem sounds</dt><dd>The dial-up handshake each time you travel.</dd></div>
+        <div><dt>Postcards</dt><dd>Save the page as an airmail postcard picture.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Keyboard shortcuts</h2>
+      <ul class="keys">
+        <li><span class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>T</kbd></span>Travel or come back on the current tab</li>
+        <li><span class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>N</kbd></span>Go to the next era</li>
+        <li><span class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Y</kbd></span>Open the popup</li>
+        <li><span class="combo"><kbd>←</kbd><kbd>→</kbd></span>Change the year while the popup is open</li>
+      </ul>
+      <p class="intro">You can also right-click any page and choose a year from the Time Travel menu. To change the keys, open <code>chrome://extensions/shortcuts</code>.</p>
+    </section>
+
+    <section>
+      <h2>Your data</h2>
+      <p class="intro">Guestbook notes, hit counts and your settings stay in this browser. Nothing is sent anywhere. Postcards are saved to your Downloads folder, in <code>Time Travel Postcards</code>.</p>
+    </section>
+  </main>
+
+  <footer class="small-print">
+    <span>Time Travel 1.0</span>
+    <span>Made for the web that used to be</span>
+  </footer>
+
+  <script src="../shared/eras.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

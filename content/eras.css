@@ -1,0 +1,711 @@
+/* ==========================================================================
+   Time Travel Mode — page restyling.
+   Everything is scoped under html.ttm-on[data-ttm-era="…"], so nothing
+   changes until the user engages time travel.
+   ========================================================================== */
+
+/* ---------- shared animations ---------- */
+@keyframes ttm-dialup { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ttm-blink { 50% { visibility: hidden; } }
+@keyframes ttm-rainbow { to { background-position: 200% 0; } }
+@keyframes ttm-phosphor { 0%, 100% { opacity: 1; } 50% { opacity: .93; } }
+
+/* ---------- dial-up image loading (any era) ---------- */
+html.ttm-on.ttm-fx-dialup.ttm-dialing body :is(img, video, picture, canvas, iframe) {
+  animation: ttm-dialup 3.2s steps(16, end) both !important;
+}
+
+/* ---------- make room for the marquee banner ---------- */
+html.ttm-on.ttm-fx-marquee { padding-top: 28px !important; scroll-padding-top: 28px; }
+
+/* ---------- blink tags (any era) ---------- */
+html.ttm-on.ttm-fx-blink body :is(h1, h2) {
+  animation: ttm-blink 1.1s steps(1, end) infinite !important;
+}
+
+/* ---------- pixel cursors ---------- */
+html.ttm-on.ttm-fx-cursor, html.ttm-on.ttm-fx-cursor body * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v19l5-5 3 7 3-1.3-3-6.7h7z' fill='black' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") 1 1, auto !important;
+}
+html.ttm-on.ttm-fx-cursor body :is(a, a *, button, button *, [role="button"], summary, label, select) {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v19l5-5 3 7 3-1.3-3-6.7h7z' fill='%23ffe600' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") 1 1, pointer !important;
+}
+html.ttm-on.ttm-fx-cursor[data-ttm-era="1984"], html.ttm-on.ttm-fx-cursor[data-ttm-era="1984"] body * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v19l5-5 3 7 3-1.3-3-6.7h7z' fill='%2339ff6a' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") 1 1, auto !important;
+}
+
+/* ==========================================================================
+   Shared "flatten" layer for the old eras: strip modern gloss so the
+   period palette can take over.
+   ========================================================================== */
+html.ttm-on[data-ttm-era] body * {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: inherit !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+}
+html.ttm-on:is([data-ttm-era="1984"], [data-ttm-era="1989"], [data-ttm-era="1996"], [data-ttm-era="1999"]) body * {
+  border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   1984 — GREEN TERMINAL
+   ========================================================================== */
+html.ttm-on[data-ttm-era="1984"],
+html.ttm-on[data-ttm-era="1984"] body {
+  background: #031005 !important;
+  color: #39ff6a !important;
+}
+html.ttm-on[data-ttm-era="1984"] body {
+  animation: ttm-phosphor 4s ease-in-out infinite;
+}
+html.ttm-on[data-ttm-era="1984"] body * {
+  border-color: #1e8a3a !important;
+  text-shadow: 0 0 5px rgba(57, 255, 106, .55) !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="1984"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], svg *) {
+  font-family: "Courier New", "Lucida Console", Consolas, monospace !important;
+  letter-spacing: .02em;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(h1, h2, h3, h4) {
+  color: #b6ffc8 !important;
+  text-transform: uppercase;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(h1, h2)::after {
+  content: "\2588";
+  display: inline-block;
+  margin-left: .25em;
+  animation: ttm-blink 1s steps(1, end) infinite;
+}
+html.ttm-on[data-ttm-era="1984"] body a { color: #8dffa8 !important; text-decoration: underline !important; }
+html.ttm-on[data-ttm-era="1984"] body a:hover { background-color: #39ff6a !important; color: #031005 !important; text-shadow: none !important; }
+html.ttm-on[data-ttm-era="1984"] body :is(button, input[type="submit"], input[type="button"], [role="button"]) {
+  background-color: transparent !important;
+  color: #39ff6a !important;
+  border: 1px solid #39ff6a !important;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(input, textarea, select) {
+  background-color: #000 !important;
+  color: #39ff6a !important;
+  border: 1px dashed #39ff6a !important;
+  caret-color: #39ff6a;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(img, video, picture, canvas) {
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.8) contrast(1.3) !important;
+}
+html.ttm-on[data-ttm-era="1984"] body hr { border: 0 !important; border-top: 1px dashed #39ff6a !important; }
+html.ttm-on[data-ttm-era="1984"] ::selection { background: #39ff6a; color: #031005; }
+html.ttm-on[data-ttm-era="1984"] ::-webkit-scrollbar { width: 14px; height: 14px; background: #031005; }
+html.ttm-on[data-ttm-era="1984"] ::-webkit-scrollbar-thumb { background: #1e8a3a; border: 3px solid #031005; }
+html.ttm-on.ttm-fx-chrome[data-ttm-era="1984"] body { padding-bottom: 30px !important; }
+
+/* ==========================================================================
+   1996 — STARFIELD HOMEPAGE
+   ========================================================================== */
+html.ttm-on[data-ttm-era="1996"],
+html.ttm-on[data-ttm-era="1996"] body {
+  background: #000010 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='white'%3E%3Ccircle cx='12' cy='18' r='1'/%3E%3Ccircle cx='60' cy='92' r='1.4'/%3E%3Ccircle cx='140' cy='30' r='.8'/%3E%3Ccircle cx='190' cy='120' r='1.2'/%3E%3Ccircle cx='100' cy='170' r='1'/%3E%3Ccircle cx='30' cy='140' r='.7'/%3E%3Ccircle cx='170' cy='200' r='.9'/%3E%3Ccircle cx='205' cy='60' r='.6'/%3E%3Ccircle cx='80' cy='40' r='.6'/%3E%3C/g%3E%3Ccircle cx='120' cy='110' r='1.6' fill='%23ffe600'/%3E%3Ccircle cx='40' cy='200' r='1.2' fill='%2300ffff'/%3E%3Cpath d='M160 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='white'/%3E%3C/svg%3E") repeat !important;
+  color: #ffffff !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="1996"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: "Comic Sans MS", "Comic Sans", "Comic Neue", "Chalkboard SE", cursive !important;
+}
+html.ttm-on[data-ttm-era="1996"] body * { border-color: #ffe600 !important; }
+html.ttm-on[data-ttm-era="1996"] body h1 {
+  background-image: linear-gradient(90deg, #ff0000, #ff8a00, #ffe600, #00ff00, #00ffff, #3a5bff, #ff00ff, #ff0000) !important;
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: ttm-rainbow 3s linear infinite;
+}
+html.ttm-on[data-ttm-era="1996"] body h1 * { color: transparent !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(h2, h3) { color: #ffe600 !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(h4, h5, h6, strong, b) { color: #00ff00 !important; }
+html.ttm-on[data-ttm-era="1996"] body a { color: #00ffff !important; text-decoration: underline !important; }
+html.ttm-on[data-ttm-era="1996"] body a:visited { color: #ff66ff !important; }
+html.ttm-on[data-ttm-era="1996"] body a:hover { color: #ffe600 !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-color: #c0c0c0 !important;
+  color: #000 !important;
+  border: 3px outset #ffffff !important;
+}
+html.ttm-on[data-ttm-era="1996"] body :is(button, [role="button"]) * { color: #000 !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(button, input[type="submit"], input[type="button"]):active { border-style: inset !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: #ffffff !important;
+  color: #000080 !important;
+  border: 2px inset #c0c0c0 !important;
+}
+html.ttm-on[data-ttm-era="1996"] body hr {
+  border: 0 !important;
+  height: 5px !important;
+  background-image: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta) !important;
+}
+html.ttm-on[data-ttm-era="1996"] body :is(table, td, th) { border: 1px ridge #c0c0c0 !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(img, video) {
+  image-rendering: pixelated;
+  filter: saturate(1.6) contrast(1.15) !important;
+}
+html.ttm-on[data-ttm-era="1996"] ::selection { background: #ff00ff; color: #ffff00; }
+html.ttm-on[data-ttm-era="1996"] ::-webkit-scrollbar { width: 16px; height: 16px; background: #000080; }
+html.ttm-on[data-ttm-era="1996"] ::-webkit-scrollbar-thumb { background: #c0c0c0; border: 3px outset #fff; }
+
+/* ==========================================================================
+   1999 — BEIGE BOX DESKTOP
+   ========================================================================== */
+html.ttm-on[data-ttm-era="1999"] {
+  background: #008080 !important;
+}
+html.ttm-on[data-ttm-era="1999"] body {
+  background: #c0c0c0 !important;
+  color: #000 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #404040 #404040 #ffffff !important;
+  outline: 1px solid #000 !important;
+}
+html.ttm-on.ttm-fx-chrome[data-ttm-era="1999"] body { padding-bottom: 40px !important; }
+html.ttm-on.ttm-fx-fonts[data-ttm-era="1999"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: Tahoma, "MS Sans Serif", Geneva, Verdana, sans-serif !important;
+}
+html.ttm-on[data-ttm-era="1999"] body * { border-color: #808080 !important; }
+html.ttm-on[data-ttm-era="1999"] body :is(h1, h2) {
+  background-image: linear-gradient(90deg, #000080, #1084d0) !important;
+  color: #ffffff !important;
+  padding: 3px 8px !important;
+  font-weight: bold !important;
+}
+html.ttm-on[data-ttm-era="1999"] body :is(h3, h4) { color: #000080 !important; }
+html.ttm-on[data-ttm-era="1999"] body a { color: #0000ee !important; text-decoration: underline !important; }
+html.ttm-on[data-ttm-era="1999"] body a:visited { color: #551a8b !important; }
+html.ttm-on[data-ttm-era="1999"] body :is(h1, h2) a { color: #fff !important; }
+html.ttm-on[data-ttm-era="1999"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-color: #c0c0c0 !important;
+  color: #000 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #404040 #404040 #ffffff !important;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
+}
+html.ttm-on[data-ttm-era="1999"] body :is(button, input[type="submit"], input[type="button"]):active {
+  border-color: #404040 #ffffff #ffffff #404040 !important;
+}
+html.ttm-on[data-ttm-era="1999"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: #ffffff !important;
+  color: #000 !important;
+  border: 2px solid !important;
+  border-color: #808080 #ffffff #ffffff #808080 !important;
+  box-shadow: inset 1px 1px 0 #404040 !important;
+}
+html.ttm-on[data-ttm-era="1999"] body hr {
+  border: 0 !important;
+  border-top: 1px solid #808080 !important;
+  border-bottom: 1px solid #ffffff !important;
+}
+html.ttm-on[data-ttm-era="1999"] body :is(img, video) { filter: saturate(.85) contrast(1.05) !important; }
+html.ttm-on[data-ttm-era="1999"] ::selection { background: #000080; color: #fff; }
+html.ttm-on[data-ttm-era="1999"] ::-webkit-scrollbar { width: 16px; height: 16px; background: #dfdfdf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2'%3E%3Crect width='1' height='1' fill='%23c0c0c0'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23c0c0c0'/%3E%3C/svg%3E"); }
+html.ttm-on[data-ttm-era="1999"] ::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+}
+
+/* ==========================================================================
+   2005 — WEB 2.0 BETA
+   ========================================================================== */
+html.ttm-on[data-ttm-era="2005"],
+html.ttm-on[data-ttm-era="2005"] body {
+  background: #f3f9ea repeating-linear-gradient(45deg, #f3f9ea 0 14px, #ebf5dc 14px 28px) !important;
+  color: #3b3b3b !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="2005"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: "Trebuchet MS", "Lucida Grande", Verdana, sans-serif !important;
+}
+html.ttm-on[data-ttm-era="2005"] body * { border-color: #c9e3a5 !important; }
+html.ttm-on[data-ttm-era="2005"] body h1 {
+  color: #6aa80a !important;
+  letter-spacing: -.03em !important;
+  text-shadow: 0 1px 0 #fff !important;
+  margin-bottom: .55em !important;
+  -webkit-box-reflect: below -0.1em linear-gradient(transparent 74%, rgba(255, 255, 255, .4));
+}
+html.ttm-on[data-ttm-era="2005"] body :is(h2, h3) { color: #ff7a00 !important; letter-spacing: -.02em !important; }
+html.ttm-on[data-ttm-era="2005"] body a { color: #0063dc !important; font-weight: bold; text-decoration: none !important; }
+html.ttm-on[data-ttm-era="2005"] body a:hover { color: #ff0084 !important; text-decoration: underline !important; }
+html.ttm-on[data-ttm-era="2005"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .55) 0 48%, transparent 52%), linear-gradient(180deg, #ffb347, #ff7a00) !important;
+  color: #ffffff !important;
+  border: 1px solid #e06a00 !important;
+  border-radius: 12px !important;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .25) !important;
+  box-shadow: 0 2px 6px rgba(255, 122, 0, .35) !important;
+}
+html.ttm-on[data-ttm-era="2005"] body :is(button, [role="button"]) * { color: #fff !important; }
+html.ttm-on[data-ttm-era="2005"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: #ffffff !important;
+  border: 1px solid #9ccc5a !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, .08) !important;
+}
+html.ttm-on[data-ttm-era="2005"] body img {
+  background-color: #ffffff !important;
+  padding: 3px !important;
+  border: 1px solid #d5d5d5 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .15) !important;
+}
+html.ttm-on[data-ttm-era="2005"] body hr { border: 0 !important; height: 1px !important; background-image: linear-gradient(90deg, transparent, #8bd31a, transparent) !important; }
+html.ttm-on[data-ttm-era="2005"] ::selection { background: #ff0084; color: #fff; }
+
+/* ==========================================================================
+   2010 — SKEUO LEATHER
+   ========================================================================== */
+html.ttm-on[data-ttm-era="2010"],
+html.ttm-on[data-ttm-era="2010"] body {
+  background-color: #e9e4da !important;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(90, 70, 40, .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90, 70, 40, .035) 0 1px, transparent 1px 3px) !important;
+  color: #4b4136 !important;
+}
+html.ttm-on[data-ttm-era="2010"] body * {
+  border-color: #c9bda9 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .75) !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="2010"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="2010"] body :is(h1, h2, h3) {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
+html.ttm-on[data-ttm-era="2010"] body :is(h1, h2, h3) { color: #3d2f22 !important; }
+html.ttm-on[data-ttm-era="2010"] body a { color: #1d5d9b !important; }
+html.ttm-on[data-ttm-era="2010"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-image: linear-gradient(180deg, #fdfdfd, #d9d6d0) !important;
+  color: #4b4136 !important;
+  border: 1px solid #a39784 !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, .25) !important;
+}
+html.ttm-on[data-ttm-era="2010"] body :is(button, input[type="submit"], input[type="button"]):active {
+  background-image: linear-gradient(180deg, #d4d0c8, #ecebe7) !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .25) !important;
+}
+html.ttm-on[data-ttm-era="2010"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: #fffdf8 !important;
+  border: 1px solid #b6aa95 !important;
+  border-radius: 6px !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .14), 0 1px 0 #fff !important;
+}
+html.ttm-on[data-ttm-era="2010"] body img {
+  border: 4px solid #ffffff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 3px 10px rgba(60, 40, 20, .35) !important;
+}
+html.ttm-on[data-ttm-era="2010"] body hr { border: 0 !important; border-top: 2px dashed #b6aa95 !important; }
+html.ttm-on[data-ttm-era="2010"] ::selection { background: #d9a066; color: #fff; }
+
+/* ==========================================================================
+   2007 — GLITTER PROFILE
+   ========================================================================== */
+html.ttm-on[data-ttm-era="2007"],
+html.ttm-on[data-ttm-era="2007"] body {
+  background: #0d0012 radial-gradient(rgba(255, 60, 172, .35) 1px, transparent 1.6px) 0 0 / 18px 18px !important;
+  color: #f6e7ff !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="2007"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: Verdana, Tahoma, Geneva, sans-serif !important;
+}
+html.ttm-on[data-ttm-era="2007"] body * { border-color: #ff3cac !important; }
+html.ttm-on[data-ttm-era="2007"] body h1 {
+  background-image: linear-gradient(110deg, #ff3cac, #ffffff 18%, #c86bff 36%, #ff3cac 54%, #ffffff 72%, #c86bff 90%) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: ttm-rainbow 2.6s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 60, 172, .75));
+}
+html.ttm-on[data-ttm-era="2007"] body h1 * { color: transparent !important; }
+html.ttm-on[data-ttm-era="2007"] body :is(h2, h3) { color: #ff8fd8 !important; text-shadow: 0 0 8px #ff3cac !important; }
+html.ttm-on[data-ttm-era="2007"] body :is(strong, b) { color: #c86bff !important; }
+html.ttm-on[data-ttm-era="2007"] body a { color: #ff3cac !important; text-decoration: none !important; }
+html.ttm-on[data-ttm-era="2007"] body a:hover { color: #ffffff !important; text-shadow: 0 0 8px #ff3cac !important; }
+html.ttm-on[data-ttm-era="2007"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-image: linear-gradient(#ff7ac6, #e0218a) !important;
+  color: #fff !important;
+  border: 1px solid #ff9bd5 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 10px rgba(255, 60, 172, .5) !important;
+}
+html.ttm-on[data-ttm-era="2007"] body :is(button, [role="button"]) * { color: #fff !important; }
+html.ttm-on[data-ttm-era="2007"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: #1a0022 !important;
+  color: #ffd6f0 !important;
+  border: 1px solid #ff3cac !important;
+  border-radius: 4px !important;
+}
+html.ttm-on[data-ttm-era="2007"] body img {
+  border: 3px solid #ff3cac !important;
+  box-shadow: 0 0 14px rgba(255, 60, 172, .6) !important;
+}
+html.ttm-on[data-ttm-era="2007"] body hr { border: 0 !important; height: 2px !important; background-image: linear-gradient(90deg, transparent, #ff3cac, #c86bff, transparent) !important; }
+html.ttm-on[data-ttm-era="2007"] ::selection { background: #ff3cac; color: #fff; }
+html.ttm-on[data-ttm-era="2007"] ::-webkit-scrollbar { width: 12px; background: #0d0012; }
+html.ttm-on[data-ttm-era="2007"] ::-webkit-scrollbar-thumb { background: #ff3cac; border-radius: 6px; border: 3px solid #0d0012; }
+
+
+/* ==========================================================================
+   1989 — 8-BIT ARCADE: a pixel sunset, outlined type, RPG menu boxes
+   ========================================================================== */
+html.ttm-on[data-ttm-era="1989"] {
+  background: linear-gradient(180deg, #24124d 0 14%, #3b1a6e 14% 28%, #6a2585 28% 42%, #a8357f 42% 56%, #e0566b 56% 70%, #f58f52 70% 84%, #ffc85c 84% 100%) fixed !important;
+  color: #fff !important;
+}
+html.ttm-on[data-ttm-era="1989"] body { background: transparent !important; color: #fff !important; }
+html.ttm-on[data-ttm-era="1989"]::before {
+  content: ""; position: fixed; left: 50%; bottom: 13vh; width: 240px; height: 180px; margin-left: -120px; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%2790%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%2736%27%20y%3D%270%27%20width%3D%2748%27%20height%3D%278%27%20fill%3D%27%23ffe27a%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%278%27%20width%3D%2780%27%20height%3D%278%27%20fill%3D%27%23ffe27a%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%2716%27%20width%3D%2796%27%20height%3D%278%27%20fill%3D%27%23ffe27a%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2724%27%20width%3D%27112%27%20height%3D%278%27%20fill%3D%27%23ffe27a%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2732%27%20width%3D%27112%27%20height%3D%278%27%20fill%3D%27%23ffe27a%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2740%27%20width%3D%27120%27%20height%3D%278%27%20fill%3D%27%23ff9a5c%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2748%27%20width%3D%27120%27%20height%3D%276%27%20fill%3D%27%23ff9a5c%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%2758%27%20width%3D%27120%27%20height%3D%276%27%20fill%3D%27%23ff9a5c%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%2768%27%20width%3D%27112%27%20height%3D%275%27%20fill%3D%27%23ff9a5c%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2778%27%20width%3D%27104%27%20height%3D%274%27%20fill%3D%27%23ff9a5c%27%2F%3E%3Crect%20x%3D%2716%27%20y%3D%2786%27%20width%3D%2788%27%20height%3D%273%27%20fill%3D%27%23ff9a5c%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; image-rendering: pixelated;
+}
+html.ttm-on[data-ttm-era="1989"]::after {
+  content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 22vh; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27240%27%20height%3D%2790%27%20shape-rendering%3D%27crispEdges%27%3E%0A%3Cpath%20d%3D%27M0%2090V60h12v-8h12v-8h12v8h12v-16h12v-8h12v8h12v16h16v-12h12v-12h12v-8h12v8h12v12h12v16h12v-8h12v8h12v-14h12v-8h12v8h12v22h12v30z%27%20fill%3D%27%233a1d5e%27%2F%3E%0A%3Cpath%20d%3D%27M0%2090V74h16v-6h16v6h20v-10h16v-6h16v6h16v10h20v-8h16v8h20v-12h16v-6h16v6h16v12h20v16z%27%20fill%3D%27%231b0d33%27%2F%3E%3C%2Fsvg%3E") repeat-x left bottom / auto 100%; image-rendering: pixelated;
+}
+html.ttm-on[data-ttm-era="1989"] body * {
+  border-color: #000 !important;
+  text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000, 2px 2px #000, -2px -2px #000, 2px -2px #000, -2px 2px #000 !important;
+}
+html.ttm-on.ttm-fx-fonts[data-ttm-era="1989"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], svg *) {
+  font-family: "Lucida Console", "Courier New", monospace !important;
+  font-weight: 700 !important;
+  letter-spacing: .03em;
+  -webkit-font-smoothing: none;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(h1, h2, h3) { text-transform: uppercase; letter-spacing: .08em !important; }
+html.ttm-on[data-ttm-era="1989"] body h1 { color: #ffe27a !important; text-shadow: 3px 0 #000, -3px 0 #000, 0 3px #000, 0 -3px #000, 3px 3px #000, -3px -3px #000, 3px -3px #000, -3px 3px #000, 7px 7px 0 #24124d !important; }
+html.ttm-on[data-ttm-era="1989"] body :is(h2, h3) { color: #8affc1 !important; }
+html.ttm-on[data-ttm-era="1989"] body a { color: #ffe27a !important; text-decoration: underline !important; text-decoration-thickness: 3px !important; text-underline-offset: 4px; }
+html.ttm-on[data-ttm-era="1989"] body a:hover { color: #8affc1 !important; }
+html.ttm-on[data-ttm-era="1989"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background-image: linear-gradient(#4a5ff0, #1a2588) !important;
+  color: #fff !important;
+  border: 3px solid #fff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 3px #000, 6px 6px 0 3px rgba(0, 0, 0, .35) !important;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(button, [role="button"]) * { color: #fff !important; }
+html.ttm-on[data-ttm-era="1989"] body :is(button, input[type="submit"], input[type="button"]):hover::before { content: "▶ "; }
+html.ttm-on[data-ttm-era="1989"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-image: linear-gradient(#1a2588, #10175a) !important;
+  color: #fff !important;
+  border: 3px solid #fff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 0 0 3px #000 !important;
+  caret-color: #ffe27a;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(img, video) {
+  image-rendering: pixelated;
+  border: 4px solid #fff !important;
+  box-shadow: 0 0 0 4px #000, 8px 8px 0 4px rgba(0, 0, 0, .35) !important;
+  filter: contrast(1.3) saturate(1.6) !important;
+}
+html.ttm-on[data-ttm-era="1989"] body hr { border: 0 !important; height: 8px !important; background-image: repeating-linear-gradient(90deg, #fff 0 8px, #000 8px 16px) !important; }
+html.ttm-on[data-ttm-era="1989"] ::selection { background: #ffe27a; color: #000; }
+html.ttm-on[data-ttm-era="1989"] ::-webkit-scrollbar { width: 14px; background: #24124d; }
+html.ttm-on[data-ttm-era="1989"] ::-webkit-scrollbar-thumb { background: #ffe27a; border: 3px solid #000; }
+html.ttm-on.ttm-fx-chrome[data-ttm-era="1989"] { padding-top: 30px !important; }
+html.ttm-on.ttm-fx-chrome.ttm-fx-marquee[data-ttm-era="1989"] { padding-top: 58px !important; }
+
+/* ==========================================================================
+   1996 — everything centred, like every homepage of the time
+   ========================================================================== */
+html.ttm-on[data-ttm-era="1996"] body * { text-align: center !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(h1, h2) { text-decoration: underline wavy #ff00ff !important; text-underline-offset: 8px; }
+
+/* ==========================================================================
+   2084 — HOLOGRAM FUTURE: light, iridescent foil, frosted glass, thin type
+   ========================================================================== */
+@keyframes ttm-foil { to { background-position: 300% 0; } }
+html.ttm-on[data-ttm-era="2084"],
+html.ttm-on[data-ttm-era="2084"] body {
+  background-color: #f6f6fb !important;
+  background-image:
+    radial-gradient(55% 45% at 12% 8%, rgba(150, 200, 255, .55), transparent 70%),
+    radial-gradient(45% 45% at 88% 18%, rgba(255, 180, 235, .5), transparent 70%),
+    radial-gradient(60% 55% at 50% 105%, rgba(170, 255, 225, .55), transparent 70%) !important;
+  background-attachment: fixed !important;
+  color: #26224d !important;
+}
+html.ttm-on[data-ttm-era="2084"] body * { border-color: rgba(120, 110, 210, .25) !important; }
+html.ttm-on.ttm-fx-fonts[data-ttm-era="2084"] body *:not(i, [class*="icon" i], [class*="material" i], [class*="fa-"], [class*="glyph" i], code, pre, kbd, samp, svg *) {
+  font-family: "Bahnschrift Light", "Segoe UI Variable Display Light", "Segoe UI Light", "Helvetica Neue", sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: .02em;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(h1, h2) {
+  background-image: linear-gradient(100deg, #4f6dff, #8b4dff, #e8459e, #d9861a, #12a883, #4f6dff) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: ttm-foil 6s linear infinite;
+  letter-spacing: -.01em !important;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(h1, h2) * { color: transparent !important; }
+html.ttm-on[data-ttm-era="2084"] body :is(h3, h4, strong, b) { color: #5141d8 !important; }
+html.ttm-on[data-ttm-era="2084"] body a {
+  color: #4a3de0 !important;
+  text-decoration: none !important;
+  background-image: linear-gradient(90deg, #5b8cff, #ff86c8) !important;
+  background-size: 100% 1px !important;
+  background-position: 0 100% !important;
+  background-repeat: no-repeat !important;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(button, input[type="submit"], input[type="button"], input[type="reset"], [role="button"]) {
+  background: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, .85)) padding-box, linear-gradient(100deg, #5b8cff, #b57bff, #ff86c8, #6ff0cc) border-box !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 999px !important;
+  color: #2a2470 !important;
+  box-shadow: 0 8px 24px rgba(120, 100, 255, .2) !important;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(button, [role="button"]) * { color: #2a2470 !important; }
+html.ttm-on[data-ttm-era="2084"] body :is(input:not([type="submit"], [type="button"], [type="reset"], [type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: rgba(255, 255, 255, .8) !important;
+  color: #26224d !important;
+  border: 1px solid rgba(120, 110, 210, .35) !important;
+  border-radius: 14px !important;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(img, video) {
+  border-radius: 22px !important;
+  box-shadow: 0 14px 34px rgba(120, 100, 255, .25), 0 0 0 1px rgba(255, 255, 255, .8) !important;
+  filter: saturate(1.15) !important;
+}
+html.ttm-on[data-ttm-era="2084"] body hr { border: 0 !important; height: 1px !important; background-image: linear-gradient(90deg, transparent, #b57bff, #6ff0cc, transparent) !important; }
+html.ttm-on[data-ttm-era="2084"] ::selection { background: #b57bff; color: #fff; }
+
+/* ==========================================================================
+   PERSONALITY LAYER
+   The rules above recolour the page. This layer gives each era its own
+   furniture: cards, nav bars, bullets, window chrome and moving backgrounds.
+   Selectors are a notch more specific than the "flatten" layer so they win.
+   ========================================================================== */
+@keyframes ttm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes ttm-aurora { from { transform: translate3d(-5%, -3%, 0) scale(1); } to { transform: translate3d(5%, 4%, 0) scale(1.18); } }
+@keyframes ttm-pixel-bob { 50% { transform: translateY(-5px); } }
+
+/* ---------- 1984: DOS windows, double-line boxes, prompts ---------- */
+html.ttm-on[data-ttm-era="1984"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote, pre) {
+  border: 1px solid #39ff6a !important;
+  box-shadow: inset 0 0 0 3px #031005, inset 0 0 0 4px #1e8a3a, 0 0 14px rgba(57, 255, 106, .18) !important;
+}
+html.ttm-on[data-ttm-era="1984"] body > :is(header, nav), html.ttm-on[data-ttm-era="1984"] body > * > :is(header, nav) {
+  border-bottom: 3px double #39ff6a !important;
+}
+html.ttm-on[data-ttm-era="1984"] body h1::before { content: "C:\\> "; color: #1fd14b; }
+html.ttm-on[data-ttm-era="1984"] body h2::before { content: "## "; color: #1fd14b; }
+html.ttm-on[data-ttm-era="1984"] body h3::before { content: "# "; color: #1fd14b; }
+html.ttm-on[data-ttm-era="1984"] body li::marker { content: "* "; color: #39ff6a; }
+html.ttm-on[data-ttm-era="1984"] body :is(button, input[type="submit"], input[type="button"], [role="button"])::before { content: "[ "; }
+html.ttm-on[data-ttm-era="1984"] body :is(button, input[type="submit"], input[type="button"], [role="button"])::after { content: " ]"; }
+html.ttm-on[data-ttm-era="1984"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover {
+  background-color: #39ff6a !important; color: #031005 !important; text-shadow: none !important;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(button, [role="button"]):hover * { color: #031005 !important; text-shadow: none !important; }
+html.ttm-on[data-ttm-era="1984"] body :is(img, video, picture, canvas) {
+  image-rendering: pixelated;
+  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(.7) contrast(1.5) !important;
+}
+html.ttm-on[data-ttm-era="1984"] body :is(input, textarea)::placeholder { color: #1e8a3a; }
+
+/* ---------- 1989: twinkling sky, RPG dialog boxes, press-able buttons ---------- */
+html.ttm-on[data-ttm-era="1989"] body::before {
+  content: ""; position: fixed; inset: 0 0 52% 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(2px 2px at 6% 10%, #fff 99%, transparent), radial-gradient(2px 2px at 14% 32%, #ffe27a 99%, transparent), radial-gradient(2px 2px at 23% 14%, #fff 99%, transparent), radial-gradient(2px 2px at 31% 38%, #8affc1 99%, transparent), radial-gradient(2px 2px at 39% 8%, #fff 99%, transparent), radial-gradient(2px 2px at 47% 28%, #fff 99%, transparent), radial-gradient(2px 2px at 55% 16%, #ffe27a 99%, transparent), radial-gradient(2px 2px at 63% 40%, #fff 99%, transparent), radial-gradient(2px 2px at 71% 12%, #8affc1 99%, transparent), radial-gradient(2px 2px at 79% 30%, #fff 99%, transparent), radial-gradient(2px 2px at 86% 9%, #ffe27a 99%, transparent), radial-gradient(2px 2px at 93% 24%, #fff 99%, transparent), radial-gradient(2px 2px at 10% 46%, #fff 99%, transparent), radial-gradient(2px 2px at 52% 44%, #ffe27a 99%, transparent), radial-gradient(2px 2px at 97% 42%, #fff 99%, transparent); animation: ttm-twinkle 1.6s steps(2) infinite;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-image: linear-gradient(#2a3ccf, #151f6e) !important;
+  border: 4px solid #fff !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 0 4px #000, 8px 8px 0 4px rgba(0, 0, 0, .4) !important;
+}
+html.ttm-on[data-ttm-era="1989"] body > :is(header, nav), html.ttm-on[data-ttm-era="1989"] body > * > :is(header, nav) {
+  background-image: linear-gradient(#2a3ccf, #151f6e) !important;
+  border-bottom: 4px solid #fff !important;
+  box-shadow: 0 4px 0 0 #000 !important;
+}
+html.ttm-on[data-ttm-era="1989"] body li::marker { content: "\25B6  "; color: #ffe27a; }
+html.ttm-on[data-ttm-era="1989"] body h1 { animation: ttm-pixel-bob 1.2s steps(2) infinite; }
+html.ttm-on[data-ttm-era="1989"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover {
+  background-image: linear-gradient(#ffe27a, #ff9a3c) !important; color: #000 !important; text-shadow: none !important;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(button, [role="button"]):hover * { color: #000 !important; text-shadow: none !important; }
+html.ttm-on[data-ttm-era="1989"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):active {
+  transform: translate(4px, 4px); box-shadow: 0 0 0 3px #000 !important;
+}
+html.ttm-on[data-ttm-era="1989"] body :is(input, textarea)::placeholder { color: #9fb0ff; }
+
+/* ---------- 1996: ridged frames, NEW! stickers, twinkling stars ---------- */
+html.ttm-on[data-ttm-era="1996"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(2px 2px at 5% 18%, #fff 99%, transparent), radial-gradient(2px 2px at 13% 62%, #0ff 99%, transparent), radial-gradient(2px 2px at 22% 35%, #ff0 99%, transparent), radial-gradient(2px 2px at 30% 80%, #fff 99%, transparent), radial-gradient(2px 2px at 38% 12%, #f0f 99%, transparent), radial-gradient(2px 2px at 46% 55%, #fff 99%, transparent), radial-gradient(2px 2px at 54% 28%, #0ff 99%, transparent), radial-gradient(2px 2px at 61% 74%, #ff0 99%, transparent), radial-gradient(2px 2px at 69% 20%, #fff 99%, transparent), radial-gradient(2px 2px at 77% 48%, #f0f 99%, transparent), radial-gradient(2px 2px at 84% 84%, #0ff 99%, transparent), radial-gradient(2px 2px at 91% 33%, #ff0 99%, transparent), radial-gradient(2px 2px at 97% 66%, #fff 99%, transparent), radial-gradient(2px 2px at 18% 90%, #fff 99%, transparent), radial-gradient(2px 2px at 72% 8%, #0f0 99%, transparent); animation: ttm-twinkle 2.4s ease-in-out infinite;
+}
+html.ttm-on[data-ttm-era="1996"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-color: rgba(0, 0, 70, .6) !important;
+  border: 5px ridge #ffe600 !important;
+  outline: 2px dotted #ff00ff !important;
+  outline-offset: 3px !important;
+}
+html.ttm-on[data-ttm-era="1996"] body > :is(header, nav), html.ttm-on[data-ttm-era="1996"] body > * > :is(header, nav) {
+  background-color: #000080 !important;
+  border-bottom: 5px ridge #ffe600 !important;
+}
+html.ttm-on[data-ttm-era="1996"] body > :is(header, nav) a, html.ttm-on[data-ttm-era="1996"] body > * > :is(header, nav) a { color: #00ffff !important; }
+html.ttm-on[data-ttm-era="1996"] body h2::after {
+  content: "NEW!"; display: inline-block; margin-left: .6em; padding: 0 .4em; vertical-align: middle;
+  font: 700 .5em Impact, "Arial Black", sans-serif; letter-spacing: .06em; color: #ff0000; background: #ffe600;
+  border: 2px solid #ff0000; transform: rotate(-9deg); animation: ttm-blink .8s steps(1, end) infinite;
+}
+html.ttm-on[data-ttm-era="1996"] body li::marker { content: "\2726  "; color: #ffe600; }
+html.ttm-on[data-ttm-era="1996"] body img { border: 5px ridge #c0c0c0 !important; }
+html.ttm-on[data-ttm-era="1996"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover { background-color: #ffe600 !important; }
+html.ttm-on[data-ttm-era="1996"] body a:hover { text-decoration: underline wavy #ff00ff !important; }
+
+/* ---------- 1999: the page is an Internet Explorer window ---------- */
+html.ttm-on[data-ttm-era="1999"] body::before {
+  content: "Microsoft Internet Explorer";
+  display: block; margin: 0 0 6px; padding: 4px 66px 4px 24px; min-height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='14' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='16' height='14' fill='%23c0c0c0'/%3E%3Cpath d='M0 13V0h16' fill='none' stroke='%23fff'/%3E%3Cpath d='M1 12V1h14' fill='none' stroke='%23dfdfdf'/%3E%3Cpath d='M0 13h16V0' fill='none' stroke='%23000'/%3E%3Cpath d='M1 12h14V1' fill='none' stroke='%23808080'/%3E%3Crect x='4' y='9' width='6' height='2' fill='%23000'/%3E%3Crect x='17' y='0' width='16' height='14' fill='%23c0c0c0'/%3E%3Cpath d='M17 13V0h16' fill='none' stroke='%23fff'/%3E%3Cpath d='M18 12V1h14' fill='none' stroke='%23dfdfdf'/%3E%3Cpath d='M17 13h16V0' fill='none' stroke='%23000'/%3E%3Cpath d='M18 12h14V1' fill='none' stroke='%23808080'/%3E%3Crect x='21' y='3' width='9' height='8' fill='none' stroke='%23000'/%3E%3Crect x='21' y='3' width='9' height='2' fill='%23000'/%3E%3Crect x='38' y='0' width='16' height='14' fill='%23c0c0c0'/%3E%3Cpath d='M38 13V0h16' fill='none' stroke='%23fff'/%3E%3Cpath d='M39 12V1h14' fill='none' stroke='%23dfdfdf'/%3E%3Cpath d='M38 13h16V0' fill='none' stroke='%23000'/%3E%3Cpath d='M39 12h14V1' fill='none' stroke='%23808080'/%3E%3Cpath d='M42 3l8 7M50 3l-8 7' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 3px center, linear-gradient(90deg, #000080, #1084d0);
+  color: #fff; font: bold 12px/14px Tahoma, "MS Sans Serif", sans-serif; letter-spacing: 0;
+}
+html.ttm-on[data-ttm-era="1999"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-color: #c0c0c0 !important;
+  border: 2px solid !important;
+  border-color: #ffffff #404040 #404040 #ffffff !important;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf !important;
+}
+html.ttm-on[data-ttm-era="1999"] body > :is(header, nav), html.ttm-on[data-ttm-era="1999"] body > * > :is(header, nav) {
+  background-color: #c0c0c0 !important;
+  border-bottom: 2px groove #ffffff !important;
+  box-shadow: 0 1px 0 #808080 !important;
+}
+html.ttm-on[data-ttm-era="1999"] body > :is(header, nav) a, html.ttm-on[data-ttm-era="1999"] body > * > :is(header, nav) a { padding: 2px 8px !important; border: 1px solid transparent !important; text-decoration: none !important; color: #000 !important; }
+html.ttm-on[data-ttm-era="1999"] body > :is(header, nav) a:hover, html.ttm-on[data-ttm-era="1999"] body > * > :is(header, nav) a:hover { border-color: #fff #808080 #808080 #fff !important; }
+html.ttm-on[data-ttm-era="1999"] body img { border: 2px solid !important; border-color: #808080 #ffffff #ffffff #808080 !important; }
+
+/* ---------- 2005: glossy bars, rounded cards, a lime-to-orange underline ---------- */
+html.ttm-on[data-ttm-era="2005"], html.ttm-on[data-ttm-era="2005"] body {
+  background: linear-gradient(180deg, rgba(168, 224, 74, .35), rgba(168, 224, 74, 0) 260px),
+              repeating-linear-gradient(45deg, #f3f9ea 0 14px, #ebf5dc 14px 28px) !important;
+}
+html.ttm-on[data-ttm-era="2005"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-image: linear-gradient(180deg, #ffffff, #f4f9ea) !important;
+  border: 1px solid #cfe3ad !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 18px rgba(80, 120, 10, .16), inset 0 1px 0 #ffffff !important;
+}
+html.ttm-on[data-ttm-era="2005"] body > :is(header, nav), html.ttm-on[data-ttm-era="2005"] body > * > :is(header, nav) {
+  background-image: linear-gradient(180deg, #ffffff 0, #f0f8dc 50%, #e2f1bd 100%) !important;
+  border-bottom: 1px solid #a8d05a !important;
+  box-shadow: 0 3px 10px rgba(100, 140, 20, .22) !important;
+}
+html.ttm-on[data-ttm-era="2005"] body h2::after { content: ""; display: block; width: 52px; height: 4px; margin-top: 5px; border-radius: 3px; background: linear-gradient(90deg, #8bd31a, #ff7a00); }
+html.ttm-on[data-ttm-era="2005"] body li::marker { content: "\25CF  "; color: #8bd31a; }
+html.ttm-on[data-ttm-era="2005"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover { filter: brightness(1.1) saturate(1.1); }
+html.ttm-on[data-ttm-era="2005"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):active { filter: brightness(.94); }
+
+/* ---------- 2007: profile boxes with pink title bars, glitter ---------- */
+html.ttm-on[data-ttm-era="2007"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(2px 2px at 4% 12%, #fff 99%, transparent), radial-gradient(2px 2px at 11% 58%, #ff3cac 99%, transparent), radial-gradient(2px 2px at 19% 30%, #fff 99%, transparent), radial-gradient(2px 2px at 27% 84%, #c86bff 99%, transparent), radial-gradient(2px 2px at 35% 18%, #fff 99%, transparent), radial-gradient(2px 2px at 43% 66%, #ff8fd8 99%, transparent), radial-gradient(2px 2px at 51% 40%, #fff 99%, transparent), radial-gradient(2px 2px at 59% 90%, #ff3cac 99%, transparent), radial-gradient(2px 2px at 67% 22%, #fff 99%, transparent), radial-gradient(2px 2px at 75% 60%, #c86bff 99%, transparent), radial-gradient(2px 2px at 83% 36%, #fff 99%, transparent), radial-gradient(2px 2px at 90% 78%, #ff8fd8 99%, transparent), radial-gradient(2px 2px at 96% 14%, #fff 99%, transparent), radial-gradient(2px 2px at 14% 92%, #fff 99%, transparent), radial-gradient(2px 2px at 88% 50%, #ff3cac 99%, transparent); animation: ttm-twinkle 1.8s ease-in-out infinite;
+}
+html.ttm-on[data-ttm-era="2007"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-color: #16001d !important;
+  border: 2px solid #ff3cac !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 1px #000, 0 0 20px rgba(255, 60, 172, .4), inset 0 0 24px rgba(200, 107, 255, .12) !important;
+}
+html.ttm-on[data-ttm-era="2007"] body > :is(header, nav), html.ttm-on[data-ttm-era="2007"] body > * > :is(header, nav) {
+  background-image: linear-gradient(#2e0038, #14001a) !important;
+  border-bottom: 2px solid #ff3cac !important;
+  box-shadow: 0 6px 22px rgba(255, 60, 172, .35) !important;
+}
+html.ttm-on[data-ttm-era="2007"] body h2 {
+  background-image: linear-gradient(#ff7ac6, #e0218a) !important;
+  color: #ffffff !important;
+  padding: 3px 12px !important;
+  border-radius: 5px !important;
+  text-shadow: 0 1px 0 #7a0f4d !important;
+  box-shadow: 0 0 12px rgba(255, 60, 172, .55) !important;
+}
+html.ttm-on[data-ttm-era="2007"] body h2::before { content: "\2665  "; }
+html.ttm-on[data-ttm-era="2007"] body li::marker { content: "\2665  "; color: #ff3cac; }
+html.ttm-on[data-ttm-era="2007"] body a:hover { text-decoration: underline wavy #ff3cac !important; }
+html.ttm-on[data-ttm-era="2007"] body img:nth-of-type(odd) { transform: rotate(-1.5deg); }
+html.ttm-on[data-ttm-era="2007"] body img:nth-of-type(even) { transform: rotate(1.5deg); }
+
+/* ---------- 2010: stitched leather bars, paper cards, vignette ---------- */
+html.ttm-on[data-ttm-era="2010"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: 2147482000; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(80, 50, 20, .22) 100%);
+}
+html.ttm-on[data-ttm-era="2010"] body > :is(header, nav), html.ttm-on[data-ttm-era="2010"] body > * > :is(header, nav) {
+  background-color: #6b4a2f !important;
+  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, .07) 0 2px, transparent 2px 4px) !important;
+  color: #f5e9d6 !important;
+  border-bottom: 1px solid #2e1d10 !important;
+  box-shadow: inset 0 -1px 0 rgba(245, 233, 214, .25), inset 0 0 0 5px #6b4a2f, inset 0 0 0 6px rgba(245, 233, 214, .45), 0 4px 10px rgba(40, 25, 10, .4) !important;
+  text-shadow: 0 -1px 0 #000 !important;
+}
+html.ttm-on[data-ttm-era="2010"] body > :is(header, nav) *, html.ttm-on[data-ttm-era="2010"] body > * > :is(header, nav) * { color: #f5e9d6 !important; text-shadow: 0 -1px 0 #000 !important; }
+html.ttm-on[data-ttm-era="2010"] body > :is(header, nav) :is(button, [role="button"]), html.ttm-on[data-ttm-era="2010"] body > * > :is(header, nav) :is(button, [role="button"]) {
+  color: #4b4136 !important; text-shadow: 0 1px 0 #fff !important;
+}
+html.ttm-on[data-ttm-era="2010"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-image: linear-gradient(#ffffff, #f3eee3) !important;
+  border: 1px solid #cdbfa6 !important;
+  border-radius: 8px !important;
+  outline: 1px dashed #b6aa95 !important;
+  outline-offset: -6px !important;
+  box-shadow: 0 3px 8px rgba(60, 40, 20, .28), inset 0 1px 0 #ffffff !important;
+}
+html.ttm-on[data-ttm-era="2010"] body li::marker { content: "\2022  "; color: #8a4b1c; }
+html.ttm-on[data-ttm-era="2010"] body :is(h1, h2, h3) { text-shadow: 0 1px 0 #ffffff, 0 -1px 0 rgba(60, 40, 20, .35) !important; }
+html.ttm-on[data-ttm-era="2010"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover { background-image: linear-gradient(180deg, #ffffff, #e6e2db) !important; }
+
+/* ---------- 2084: drifting aurora, frosted glass, iridescent edges ---------- */
+html.ttm-on[data-ttm-era="2084"] body::before {
+  content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; filter: blur(40px); opacity: .85;
+  background:
+    radial-gradient(38% 34% at 20% 25%, rgba(120, 170, 255, .55), transparent 70%),
+    radial-gradient(34% 32% at 80% 30%, rgba(255, 150, 220, .5), transparent 70%),
+    radial-gradient(40% 36% at 55% 85%, rgba(130, 255, 215, .5), transparent 70%);
+  animation: ttm-aurora 16s ease-in-out infinite alternate;
+}
+html.ttm-on[data-ttm-era="2084"] body :is(article, aside, [class*="card" i], [class*="panel" i], [class*="tile" i], fieldset, details, blockquote) {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .38)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6) !important;
+  backdrop-filter: blur(18px) saturate(1.6) !important;
+  border: 1px solid rgba(255, 255, 255, .85) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 22px 50px rgba(110, 90, 255, .18), inset 0 1px 0 #ffffff, inset 0 0 0 1px rgba(160, 140, 255, .12) !important;
+}
+html.ttm-on[data-ttm-era="2084"] body > :is(header, nav), html.ttm-on[data-ttm-era="2084"] body > * > :is(header, nav) {
+  background-image: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .45)) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.5) !important;
+  backdrop-filter: blur(16px) saturate(1.5) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .9) !important;
+  box-shadow: 0 10px 34px rgba(110, 90, 255, .14) !important;
+}
+html.ttm-on[data-ttm-era="2084"] body li::marker { content: "\25C7  "; color: #8b4dff; }
+html.ttm-on[data-ttm-era="2084"] body :is(button, input[type="submit"], input[type="button"], [role="button"]):hover {
+  box-shadow: 0 12px 34px rgba(140, 100, 255, .38) !important; transform: translateY(-1px);
+}
+html.ttm-on[data-ttm-era="2084"] body a:hover { background-size: 100% 2px !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.ttm-on[data-ttm-era] body::before, html.ttm-on[data-ttm-era] body h1,
+  html.ttm-on[data-ttm-era] body h2::after { animation: none !important; }
+}
