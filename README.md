@@ -148,7 +148,7 @@ No data is collected, uploaded or shared, and there is no analytics. Settings li
 
 ## Contributing
 
-Ideas, bug reports and pull requests are welcome. Open an [issue](https://github.com/itsahmadnyc/time-travel-mode/issues) or send a PR. To add an era, define it in `shared/eras.js`, style it in `content/eras.css` (scoped under `html.ttm-on[data-ttm-era="…"]`), add its widget theme in `content/content.js`, and add a preview to `shared/thumbs.css`.
+Ideas, bug reports, new eras and pull requests are welcome. Found a site that looks broken? [Open an issue](https://github.com/itsahmadnyc/time-travel-mode/issues/new/choose). Want to send code, or add an era of your own? Read [CONTRIBUTING.md](CONTRIBUTING.md), which has a step-by-step guide for adding an era.
 
 ## License
 
